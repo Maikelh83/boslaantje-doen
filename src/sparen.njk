@@ -1,0 +1,144 @@
+---
+permalink: sparen.html
+---
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+<meta name="theme-color" content="#4A5D3D">
+
+<title>Sparen bij Boslaantje Doen — spaarkaart</title>
+<meta name="description" content="Spaar bij Boslaantje Doen punten bij elke bestelling en wissel ze in voor lekkers. Je spaarkaart zit in de Piggy-app op je telefoon.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.boslaantjedoen.com/sparen">
+
+<meta property="og:title" content="Sparen bij Boslaantje Doen">
+<meta property="og:description" content="Spaar bij elke bestelling punten en wissel ze in voor lekkers. Je spaarkaart zit in de app op je telefoon.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:url" content="https://www.boslaantjedoen.com/sparen">
+<meta property="og:site_name" content="Boslaantje Doen">
+<meta property="og:image" content="https://www.boslaantjedoen.com/images/hero-boslaantje-doen.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sparen bij Boslaantje Doen">
+<meta name="twitter:description" content="Spaar bij elke bestelling punten en wissel ze in voor lekkers.">
+<meta name="twitter:image" content="https://www.boslaantjedoen.com/images/hero-boslaantje-doen.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+{% include "shared-style.njk" %}
+<style>
+main{padding:0}
+/* Zelfde groene balk als de andere publieke pagina's. */
+header{background:rgba(58,74,48,.92);border-bottom:1px solid rgba(246,241,231,.14);box-shadow:0 4px 16px -12px rgba(0,0,0,.55)}
+.brand .logo{filter:invert(1)}
+.nav-links a{color:rgba(255,255,255,.9)}
+.nav-links a:hover{color:#fff}
+.nav-links a[aria-current="page"]{color:#fff;border-bottom-color:#fff}
+.nav-toggle span{background:#fff}
+.nav .btn-green.nav-order{background:#fff;color:var(--green);box-shadow:0 6px 16px -10px rgba(0,0,0,.35)}
+.nav .btn-green.nav-order:hover{background:var(--paper-2);color:var(--green-ink)}
+.mobile-menu{background:var(--green);border-top:1px solid rgba(255,255,255,.14)}
+.mobile-menu a{color:#fff;border-bottom-color:rgba(255,255,255,.1)}
+.mobile-menu .mobile-order{background:#fff;color:var(--green)}
+.sparen-band{background:var(--green);color:var(--paper-2);padding:clamp(2.6rem,6vw,4.4rem) 0}
+.sparen-grid{display:grid;gap:1.8rem;align-items:center}
+@media(min-width:900px){.sparen-grid{grid-template-columns:1.15fr .85fr;gap:2.8rem}}
+.sparen-band .eyebrow{color:#fff}
+.sparen-band .eyebrow::before{background:#fff}
+.sparen-band h2{color:#fff;margin:.35rem 0 .7rem;font-size:clamp(2.5rem,6vw,4.2rem)}
+.sparen-lead{font-size:1.08rem;line-height:1.65;max-width:42ch;color:rgba(245,243,239,.94)}
+.sparen-steps{list-style:none;display:grid;gap:.75rem;margin:1.35rem 0 1.5rem;padding:0}
+.sparen-steps li{
+  display:grid;grid-template-columns:2.2rem 1fr;grid-template-areas:"num title" "num text";
+  column-gap:.75rem;row-gap:.1rem;
+  background:var(--paper-2);color:var(--ink);border-radius:14px;padding:.85rem .95rem;
+}
+.sparen-steps .num{
+  grid-area:num;align-self:center;width:2.2rem;height:2.2rem;border-radius:50%;
+  background:var(--green);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;
+}
+.sparen-steps b{grid-area:title;font-family:var(--font-body);font-weight:800;color:var(--green-ink);line-height:1.3}
+.sparen-steps li > span:last-child{grid-area:text;color:#3a3a3a;font-size:.95rem;line-height:1.45}
+.sparen-cta{background:#fff;color:var(--green);border-color:#fff}
+.sparen-cta:hover{background:var(--paper-2);color:var(--green-ink)}
+.sparen-photo{margin:0;border-radius:var(--r);overflow:hidden;box-shadow:0 22px 40px -24px rgba(0,0,0,.55)}
+.sparen-photo img{display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:4/3}
+@media(min-width:900px){.sparen-photo img{aspect-ratio:4/5;height:100%}}
+.sparen-extra{background:var(--paper-2);padding:clamp(2rem,5vw,3.2rem) 0;text-align:center}
+.sparen-extra p{max-width:46ch;margin:0 auto .7rem;font-size:1.05rem;line-height:1.65}
+.sparen-extra a{color:var(--green-ink);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.sparen-extra a:hover{color:var(--green)}
+</style>
+</head>
+<body>
+
+<a href="#sparen" class="skip-link">Direct naar de inhoud</a>
+
+{% include "shared-header.njk" %}
+
+<section id="sparen" class="sparen-band" aria-labelledby="sparen-heading">
+  <div class="wrap sparen-grid">
+    <div class="sparen-copy">
+      <span class="eyebrow">Spaarprogramma</span>
+      <h2 id="sparen-heading">Sparen bij Boslaantje Doen</h2>
+      <p class="sparen-lead">Spaar bij elke bestelling punten en wissel ze in voor lekkers. Dat doe je met Piggy, de spaarapp op je telefoon.</p>
+      <ol class="sparen-steps">
+        <li>
+          <span class="num" aria-hidden="true">1</span>
+          <b>De app op je telefoon</b>
+          <span>Open je spaarkaart als je bestelt, afhaalt of binnenloopt.</span>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">2</span>
+          <b>Spaar bij elke bestelling</b>
+          <span>Laat je kaart even zien. De punten komen er vanzelf bij.</span>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">3</span>
+          <b>Wissel in voor lekkers</b>
+          <span>Genoeg punten? Dan kies je iets lekkers uit de zaak.</span>
+        </li>
+      </ol>
+      <a href="https://boslaantje-doen.app.piggy.eu" target="_blank" rel="noopener" class="btn sparen-cta" data-piggy-open="loyalty">Bekijk mijn punten</a>
+    </div>
+    <figure class="sparen-photo">
+      <picture>
+        <source srcset="images/hero-boslaantje-doen.webp" type="image/webp">
+        <img src="images/hero-boslaantje-doen.jpg" alt="Verse friet, burgers en snacks bij Boslaantje Doen" width="1200" height="1500">
+      </picture>
+    </figure>
+  </div>
+</section>
+
+<main>
+  <section class="sparen-extra">
+    <div class="wrap">
+      <p>Liever even hulp? Vraag aan de balie naar je spaarkaart. We zetten hem graag met je klaar.</p>
+      <p><a href="index.html#contact">Contact en openingstijden</a></p>
+    </div>
+  </section>
+</main>
+
+{% include "shared-footer.njk" %}
+<script>
+(function(){
+  document.querySelectorAll('[data-piggy-open]').forEach(function(el){
+    el.addEventListener('click', function(e){
+      var widget = window.PiggyWidget;
+      if (!widget || typeof widget.open !== 'function') return;
+      e.preventDefault();
+      widget.open(el.getAttribute('data-piggy-open') || 'loyalty');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
