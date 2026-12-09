@@ -34,6 +34,40 @@ permalink: solliciteren.html
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
 {% include "shared-style.njk" %}
+<style>
+/* Bevestiging na versturen. .form-status staat standaard op display:none
+   en wordt pas zichtbaar met .show — die klasse zet het script. */
+#apply-form .form-status.show{
+  display:block;
+  font-family:'Open Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  font-size:1.05rem;
+  font-weight:700;
+  line-height:1.45;
+  text-align:center;
+  margin-top:1rem;
+  padding:1rem 1.15rem;
+  border-radius:12px;
+}
+#apply-form .form-status.ok,
+#apply-form .form-status.pending{
+  color:#4a5d3d;
+  background:#f5f3ef;
+  border:1.5px solid #4a5d3d;
+}
+#apply-form .form-status.error{
+  color:#8c1d18;
+  background:#fdf2f1;
+  border:1.5px solid #e7b2ac;
+}
+#apply-form.is-sent .cart-fields,
+#apply-form.is-sent .cart-actions{display:none}
+#apply-form #sendMail:disabled{
+  opacity:.65;
+  cursor:not-allowed;
+  transform:none;
+  box-shadow:none;
+}
+</style>
 </head>
 <body>
 
@@ -135,6 +169,7 @@ permalink: solliciteren.html
 <script>
 (function(){
 var FORMSPREE_ENDPOINT = 'https://formspree.io/f/mvzepvgz';
+var ERROR_TEXT = 'Er ging iets mis bij het versturen. Probeer het opnieuw of mail ons op info@boslaantjedoen.nl of bel 0318 – 514 916.';
 
 function g(id){ return document.getElementById(id); }
 
@@ -151,15 +186,27 @@ function valid(){
 return g('naam').value.trim() !== '' && g('contact').value.trim() !== '';
 }
 
-sendMailBtn = g('sendMail');
+function setStatus(status, kind, text){
+if(!status) return;
+status.className = 'form-status show' + (kind ? ' ' + kind : '');
+status.textContent = text;
+}
+
+var sending = false;
+var sendMailBtn = g('sendMail');
 if(sendMailBtn){
+var sendLabel = sendMailBtn.textContent;
 sendMailBtn.addEventListener('click', function(){
+if(sending) return;
 var status = g('formStatus');
 if(!valid()){
-if(status){ status.textContent = 'Vul in ieder geval je naam en contactgegevens in.'; }
+setStatus(status, 'error', 'Vul in ieder geval je naam en contactgegevens in.');
 return;
 }
-if(status){ status.textContent = 'Bezig met versturen...'; }
+sending = true;
+sendMailBtn.disabled = true;
+sendMailBtn.textContent = 'Bezig met versturen...';
+setStatus(status, 'pending', 'Bezig met versturen...');
 fetch(FORMSPREE_ENDPOINT, {
 method: 'POST',
 headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
@@ -174,12 +221,24 @@ sollicitatie: buildMessage()
 })
 }).then(function(r){
 if(r.ok){
-if(status){ status.textContent = 'Bedankt! Je sollicitatie is verstuurd.'; }
+['naam','contact','beschikbaarheid','motivatie'].forEach(function(id){
+var field = g(id);
+if(field) field.value = '';
+});
+var form = g('apply-form');
+if(form) form.classList.add('is-sent');
+setStatus(status, 'ok', 'Bedankt! Je sollicitatie is verstuurd.');
 } else {
-if(status){ status.textContent = 'Er ging iets mis. Probeer het later opnieuw of bel ons even op 0318 – 514 916.'; }
+sending = false;
+sendMailBtn.disabled = false;
+sendMailBtn.textContent = sendLabel;
+setStatus(status, 'error', ERROR_TEXT);
 }
 }).catch(function(){
-if(status){ status.textContent = 'Er ging iets mis. Probeer het later opnieuw of bel ons even op 0318 – 514 916.'; }
+sending = false;
+sendMailBtn.disabled = false;
+sendMailBtn.textContent = sendLabel;
+setStatus(status, 'error', ERROR_TEXT);
 });
 });
 }
