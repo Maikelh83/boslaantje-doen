@@ -2,7 +2,7 @@
   "name": "Boslaantje Doen - Snackbar & Cafetaria",
   "short_name": "Boslaantje",
   "description": "Bestel snel en makkelijk bij Snackbar Boslaantje Doen in Veenendaal.",
-  "start_url": "/bestellen.html?bron=pwa",
+  "start_url": "/",
   "scope": "/",
   "id": "/bestellen.html",
   "display": "standalone",
