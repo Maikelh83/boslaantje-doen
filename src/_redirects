@@ -19,9 +19,9 @@
 # /verhuur        https://VERVANG-MET-MACA-DOMEIN.nl/verhuur   301
 
 # Tussenpagina /bestellen is verwijderd. Oude links en Google gaan
-# permanent naar de webshop, waar de klant zelf afhalen of bezorgen kiest.
+# permanent naar de homepage van de webshop.
 # Het html-bestand staat niet meer in de build: een statisch bestand wint
 # anders van deze redirect.
-/bestellen.html  https://www.boslaantjedoen.nl/SelectStore/boslaantje-doen  301
-/bestellen       https://www.boslaantjedoen.nl/SelectStore/boslaantje-doen  301
-/bestellen/      https://www.boslaantjedoen.nl/SelectStore/boslaantje-doen  301
+/bestellen.html  https://www.boslaantjedoen.nl  301
+/bestellen       https://www.boslaantjedoen.nl  301
+/bestellen/      https://www.boslaantjedoen.nl  301

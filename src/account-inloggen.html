@@ -44,7 +44,7 @@ a.terug:hover{color:#4a4338}
 <div class="melding" id="melding"></div>
 </form>
 <p class="wissel">Nog geen account? <a href="/account-registreren">Registreer je hier</a></p>
-<a class="terug" href="https://www.boslaantjedoen.nl/SelectStore/boslaantje-doen" target="_blank" rel="noopener">&larr; Terug naar bestellen</a>
+<a class="terug" href="https://www.boslaantjedoen.nl" target="_blank" rel="noopener">&larr; Terug naar bestellen</a>
 </div>
 <script>
 (function () {
@@ -52,7 +52,7 @@ var form = document.getElementById('inlogForm');
 var melding = document.getElementById('melding');
 var inlogBtn = document.getElementById('inlogBtn');
 function toonMelding(tekst, type) { melding.textContent = tekst; melding.className = 'melding' + (type ? ' ' + type : ''); }
-function volgendePagina() { var params = new URLSearchParams(window.location.search); return params.get('volgende') || 'https://www.boslaantjedoen.nl/SelectStore/boslaantje-doen'; }
+function volgendePagina() { var params = new URLSearchParams(window.location.search); return params.get('volgende') || 'https://www.boslaantjedoen.nl'; }
 form.addEventListener('submit', function (e) {
 e.preventDefault();
 var email = document.getElementById('email').value.trim();
