@@ -78,7 +78,7 @@ a.terug:hover{color:#4a4338}
 <div class="melding" id="melding"></div>
 </form>
 <p class="wissel">Heb je al een account? <a href="/account-inloggen">Log hier in</a></p>
-<a class="terug" href="/bestellen">&larr; Terug naar bestellen</a>
+<a class="terug" href="https://www.boslaantjedoen.nl/SelectStore/boslaantje-doen" target="_blank" rel="noopener">&larr; Terug naar bestellen</a>
 </div>
 <script>
 (function () {
@@ -98,7 +98,7 @@ function zetType(nieuwType) {
 typeParticulierBtn.addEventListener('click', function () { zetType('private'); });
 typeZakelijkBtn.addEventListener('click', function () { zetType('business'); });
 function toonMelding(tekst, type) { melding.textContent = tekst; melding.className = 'melding' + (type ? ' ' + type : ''); }
-function volgendePagina() { var params = new URLSearchParams(window.location.search); return params.get('volgende') || '/bestellen'; }
+function volgendePagina() { var params = new URLSearchParams(window.location.search); return params.get('volgende') || 'https://www.boslaantjedoen.nl/SelectStore/boslaantje-doen'; }
 form.addEventListener('submit', function (e) {
   e.preventDefault();
   var naam = document.getElementById('naam').value.trim();
