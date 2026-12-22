@@ -1,8 +1,7 @@
 /* Feestdagen-melding. Toont zich één keer per bezoeker, tot en met 3 januari 2027
    (Europe/Amsterdam). Daarna verschijnt hij niet meer. */
 (function () {
-  var KEY = "bd_feestdagen_2026_v1";
-  var ORDER_URL = "https://www.boslaantjedoen.nl";
+  var KEY = "bd_feestdagen_2026_v2";
 
   function amsterdamDate() {
     return new Intl.DateTimeFormat("en-CA", {
@@ -37,18 +36,16 @@
       "#bd-feestdagen{position:fixed;inset:0;z-index:10000;display:flex;align-items:flex-end;justify-content:center;padding:12px;background:rgba(42,52,36,.46)}",
       "#bd-feestdagen .bd-fd-card{position:relative;width:min(100%,440px);max-height:min(88vh,640px);overflow:auto;background:#f5f3ef;color:#2c3328;border-radius:18px 18px 14px 14px;padding:1.35rem 1.2rem 1.25rem;box-shadow:0 18px 40px -22px rgba(30,40,20,.55);font-family:'Open Sans',system-ui,sans-serif}",
       "#bd-feestdagen .bd-fd-card:before{content:'';display:block;width:42px;height:3px;margin:0 auto 1rem;border-radius:99px;background:#4a5d3d;opacity:.55}",
-      "#bd-feestdagen h2{margin:0 2.2rem .15rem 0;font-family:TrashHand,'Segoe Print',cursive;font-weight:400;font-size:2rem;line-height:1.05;color:#4a5d3d}",
-      "#bd-feestdagen .bd-fd-lead{margin:.15rem 0 1rem;font-size:.98rem;line-height:1.45;color:#3d4638}",
+      "#bd-feestdagen h2{margin:0 2.2rem .85rem 0;font-family:TrashHand,'Segoe Print',cursive;font-weight:400;font-size:2rem;line-height:1.05;color:#4a5d3d}",
       "#bd-feestdagen ul{list-style:none;margin:0;padding:0;border-top:1px solid #e4dfd4}",
       "#bd-feestdagen li{display:grid;grid-template-columns:1fr;gap:.1rem;padding:.7rem 0;border-bottom:1px solid #e4dfd4;font-size:.95rem;line-height:1.4}",
       "#bd-feestdagen li strong{font-weight:700;color:#2c3328}",
       "#bd-feestdagen li span{color:#4a5346}",
       "#bd-feestdagen .bd-fd-note{margin:.9rem 0 0;font-size:.92rem;line-height:1.45;color:#3d4638}",
-      "#bd-feestdagen .bd-fd-sign{margin:.85rem 0 0;font-family:TrashHand,'Segoe Print',cursive;font-size:1.25rem;color:#4a5d3d}",
+      "#bd-feestdagen .bd-fd-wish{margin:1rem 0 0;font-family:TrashHand,'Segoe Print',cursive;font-size:1.45rem;line-height:1.1;color:#4a5d3d}",
+      "#bd-feestdagen .bd-fd-sign{margin:.2rem 0 0;font-size:.88rem;line-height:1.4;color:#4a5346}",
       "#bd-feestdagen .bd-fd-close{position:absolute;top:.55rem;right:.55rem;width:40px;height:40px;border:0;border-radius:999px;background:transparent;color:#4a5d3d;font-size:1.45rem;line-height:1;cursor:pointer}",
-      "#bd-feestdagen .bd-fd-close:focus-visible,#bd-feestdagen .bd-fd-order:focus-visible{outline:3px solid #4a5d3d;outline-offset:2px}",
-      "#bd-feestdagen .bd-fd-order{display:inline-flex;align-items:center;justify-content:center;margin-top:1rem;padding:.75em 1.25em;border-radius:999px;background:#4a5d3d;color:#fff;font-weight:700;text-decoration:none}",
-      "#bd-feestdagen .bd-fd-order:hover{background:#37472e}",
+      "#bd-feestdagen .bd-fd-close:focus-visible{outline:3px solid #4a5d3d;outline-offset:2px}",
       "@media(min-width:640px){#bd-feestdagen{align-items:center;padding:24px}#bd-feestdagen .bd-fd-card{border-radius:18px;padding:1.6rem 1.55rem 1.45rem}#bd-feestdagen h2{font-size:2.25rem}}"
     ].join("");
     document.head.appendChild(style);
@@ -58,8 +55,7 @@
     root.innerHTML =
       '<div class="bd-fd-card" role="dialog" aria-modal="true" aria-labelledby="bd-fd-title" tabindex="-1">' +
         '<button type="button" class="bd-fd-close" aria-label="Sluiten">&times;</button>' +
-        '<h2 id="bd-fd-title">Fijne feestdagen</h2>' +
-        '<p class="bd-fd-lead">Onze openingstijden rond de feestdagen.</p>' +
+        '<h2 id="bd-fd-title">Gewijzigde openingstijden</h2>' +
         "<ul>" +
           "<li><strong>Donderdag 24 december</strong><span>Open van 16:00 tot 19:30. Bezorgen kan tot 19:00.</span></li>" +
           "<li><strong>Vrijdag 25 en zaterdag 26 december</strong><span>Gesloten.</span></li>" +
@@ -68,7 +64,7 @@
           "<li><strong>Vrijdag 1 en zaterdag 2 januari</strong><span>Gesloten.</span></li>" +
         "</ul>" +
         '<p class="bd-fd-note">Vanaf maandag 4 januari zijn we weer normaal open.</p>' +
-        '<a class="bd-fd-order" href="' + ORDER_URL + '" target="_blank" rel="noopener">Bestel online</a>' +
+        '<p class="bd-fd-wish">Fijne feestdagen</p>' +
         '<p class="bd-fd-sign">Groetjes van team Boslaantje Doen</p>' +
       "</div>";
 
