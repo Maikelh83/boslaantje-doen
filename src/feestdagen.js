@@ -1,7 +1,7 @@
 /* Feestdagen-melding. Toont zich één keer per bezoeker, tot en met 3 januari 2027
    (Europe/Amsterdam). Daarna verschijnt hij niet meer. */
 (function () {
-  var KEY = "bd_feestdagen_2026_v2";
+  var KEY = "bd_feestdagen_2026_v3";
 
   function amsterdamDate() {
     return new Intl.DateTimeFormat("en-CA", {
@@ -42,8 +42,7 @@
       "#bd-feestdagen li strong{font-weight:700;color:#2c3328}",
       "#bd-feestdagen li span{color:#4a5346}",
       "#bd-feestdagen .bd-fd-note{margin:.9rem 0 0;font-size:.92rem;line-height:1.45;color:#3d4638}",
-      "#bd-feestdagen .bd-fd-wish{margin:1rem 0 0;font-family:TrashHand,'Segoe Print',cursive;font-size:1.45rem;line-height:1.1;color:#4a5d3d}",
-      "#bd-feestdagen .bd-fd-sign{margin:.2rem 0 0;font-size:.88rem;line-height:1.4;color:#4a5346}",
+      "#bd-feestdagen .bd-fd-wish{margin:1.05rem 0 .15rem;font-family:TrashHand,'Segoe Print',cursive;font-size:1.45rem;line-height:1.1;color:#4a5d3d}",
       "#bd-feestdagen .bd-fd-close{position:absolute;top:.55rem;right:.55rem;width:40px;height:40px;border:0;border-radius:999px;background:transparent;color:#4a5d3d;font-size:1.45rem;line-height:1;cursor:pointer}",
       "#bd-feestdagen .bd-fd-close:focus-visible{outline:3px solid #4a5d3d;outline-offset:2px}",
       "@media(min-width:640px){#bd-feestdagen{align-items:center;padding:24px}#bd-feestdagen .bd-fd-card{border-radius:18px;padding:1.6rem 1.55rem 1.45rem}#bd-feestdagen h2{font-size:2.25rem}}"
@@ -65,7 +64,6 @@
         "</ul>" +
         '<p class="bd-fd-note">Vanaf maandag 4 januari zijn we weer normaal open.</p>' +
         '<p class="bd-fd-wish">Fijne feestdagen</p>' +
-        '<p class="bd-fd-sign">Groetjes van team Boslaantje Doen</p>' +
       "</div>";
 
     var previous = document.activeElement;
