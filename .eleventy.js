@@ -95,6 +95,14 @@ eleventyConfig.addPassthroughCopy('admin');
   eleventyConfig.addPassthroughCopy('src/sw.js');
   eleventyConfig.addPassthroughCopy('src/pwa-install.js');
   eleventyConfig.addPassthroughCopy('src/feestdagen.js');
+  // Gedeelde cookiebanner + toestemming-gated GA4/Meta Pixel.
+  // Moet als echt .js-bestand in de Pages-output staan: zonder dit bestand
+  // valt Cloudflare Pages terug op index.html (SPA-fallback), waardoor
+  // /consent.js HTML teruggeeft in plaats van JavaScript.
+  eleventyConfig.addPassthroughCopy('src/consent.js');
+  // Eigen 404-pagina: zonder 404.html serveert Pages index.html voor
+  // ontbrekende paden (inclusief .js-bestanden).
+  eleventyConfig.addPassthroughCopy('src/404.html');
   // Los installeerbare PWA voor de bezorger-app (kassa-bezorger.html):
   // eigen manifest met scope '/kassa-bezorger', zodat de chauffeur een
   // apart app-icoon op zijn homescreen krijgt in plaats van de hele
