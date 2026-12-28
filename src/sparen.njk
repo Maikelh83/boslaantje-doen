@@ -28,11 +28,31 @@ permalink: sparen.html
 <meta name="twitter:description" content="Spaar bij elke bestelling punten en wissel ze in voor lekkers.">
 <meta name="twitter:image" content="https://www.boslaantjedoen.com/images/hero-boslaantje-doen.jpg">
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FastFoodRestaurant",
+  "name": "Boslaantje Doen",
+  "url": "https://www.boslaantjedoen.com/",
+  "image": "https://www.boslaantjedoen.com/images/hero-boslaantje-doen.jpg",
+  "logo": "https://www.boslaantjedoen.com/images/Logo%20meta.png",
+  "telephone": "+31318514916",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Oleander 1a",
+    "postalCode": "3904 LN",
+    "addressLocality": "Veenendaal",
+    "addressCountry": "NL"
+  }
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
 {% include "shared-style.njk" %}
+{% include "cookie-consent.njk" %}
 <style>
 main{padding:0}
 /* Zelfde groene balk als de andere publieke pagina's. */
